@@ -88,7 +88,7 @@ Each tracker is one device with:
 
 | Entity | Type | Notes |
 | --- | --- | --- |
-| *Tracker name* | `device_tracker` | GPS location. The state is the Home Assistant zone it's in, or *Away*. Attributes: latitude, longitude, GPS accuracy (HDOP × 5 m, 0 when unknown), battery level, altitude, speed, fixed time, fix age. |
+| *Tracker name* | `device_tracker` | GPS location. The state is the Home Assistant zone it's in, or *Away*. Attributes: latitude, longitude, GPS accuracy in metres (from the server - also for a position from nearby WiFi networks when there is no GPS fix - else HDOP × 5 m, 0 when unknown), battery level, altitude, speed, fixed time, fix age. |
 | Battery | sensor, 0–100 % | Only for trackers that report a percentage. |
 | Speed | sensor, km/h, 0 or more | Speed at the last fix. |
 | Altitude | sensor, m | Height above sea level, from GPS. Less precise than latitude and longitude. |

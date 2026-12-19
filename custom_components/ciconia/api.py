@@ -90,6 +90,7 @@ class DeviceData:
     chip_temperature: float | None
     satellites: int | None
     hdop: float | None
+    accuracy: float | None
     gps_signal: int | None
     fixed_time: str | None
     fix_age_seconds: int | None
@@ -112,6 +113,7 @@ class DeviceData:
             chip_temperature=payload.get("chip_temperature"),
             satellites=payload.get("satellites"),
             hdop=payload.get("hdop"),
+            accuracy=payload.get("accuracy"),
             gps_signal=payload.get("gps_signal"),
             fixed_time=payload.get("fixed_time"),
             fix_age_seconds=payload.get("fix_age_seconds"),

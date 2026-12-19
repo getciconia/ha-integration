@@ -63,7 +63,14 @@ class CiconiaDeviceTracker(CiconiaEntity, TrackerEntity):
 
     @property
     def location_accuracy(self) -> float:
-        """Estimated accuracy in metres (HDOP x typical range error), 0 if unknown."""
+        """Accuracy in metres: the server's, else HDOP x typical range error, 0 if unknown.
+
+        Without a GPS fix the server may place the tracker from the WiFi
+        networks around it; its accuracy then says how close that is, so
+        HA's zones aren't changed by a rough position.
+        """
+        if self.device.accuracy is not None:
+            return round(self.device.accuracy)
         hdop = self.device.hdop
         return round(hdop * GPS_UERE_METERS) if hdop else 0
 
