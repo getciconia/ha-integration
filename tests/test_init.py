@@ -93,6 +93,15 @@ async def test_voltage_and_missing_values(hass, aioclient_mock, account_entry):
     assert "battery_level" not in tracker.attributes
 
 
+async def test_accuracy_from_the_server_wins_over_hdop(hass, aioclient_mock, account_entry):
+    """A position from nearby WiFi networks comes with the server's accuracy."""
+    mock_car(aioclient_mock, accuracy=250, hdop=None)
+
+    await _setup(hass, account_entry)
+
+    assert hass.states.get("device_tracker.dad_s_car").attributes["gps_accuracy"] == 250
+
+
 async def test_setup_retries_when_the_server_is_unreachable(hass, aioclient_mock, account_entry):
     aioclient_mock.get(f"{BASE}/api/v1/devices", exc=TimeoutError)
     account_entry.add_to_hass(hass)

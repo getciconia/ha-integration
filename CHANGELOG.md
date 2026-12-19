@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+- The tracker's GPS accuracy comes from the server when it sends one. Without
+  a GPS fix the server can place a tracker from the WiFi networks around it,
+  and the accuracy then tells Home Assistant how close that is, so a rough
+  position doesn't move the tracker in or out of a zone. Older servers and
+  Ciconia Private Relay: HDOP × 5 m as before.
+
 ## 0.2.1
 
 - A tracker that can't be fetched keeps its last values for up to 2 minutes
